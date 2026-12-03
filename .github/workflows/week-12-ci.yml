@@ -1,0 +1,33 @@
+name: week-12 CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'week-12-cicd/**'
+      - '.github/workflows/week-12-ci.yml'
+  workflow_dispatch:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: week-12-cicd
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Unit tests
+        run: python3 app/tests/test_app.py -v
+
+      - name: Build image (tagged with commit SHA)
+        run: docker build -t sre-app:${GITHUB_SHA::7} app/
+
+      # Image is built but NOT pushed. To publish, add DOCKERHUB_USERNAME / DOCKERHUB_TOKEN
+      # repo secrets and a docker/login-action + push step here.

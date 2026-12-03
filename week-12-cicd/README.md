@@ -57,3 +57,9 @@ Second build reused all base image layers — only the app layer was rebuilt and
 - Week 10 Makefile orchestration pattern reused here
 - Week 11 Helm showed release management — this week shows the build pipeline that feeds into it
 - In production, the deploy stage would run helm upgrade instead of kubectl apply
+
+## Continuous Integration
+
+`.github/workflows/week-12-ci.yml` runs on every push to `main` that changes `week-12-cicd/`:
+it runs the unit tests, then builds the Docker image tagged with the commit SHA. It does **not**
+push to a registry — add `DOCKERHUB_USERNAME` / `DOCKERHUB_TOKEN` repo secrets to enable a push stage.
