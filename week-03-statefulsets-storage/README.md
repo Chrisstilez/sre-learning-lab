@@ -28,3 +28,8 @@
 
 ## Debugging Note
 CoreDNS stopped syncing with the API server after cluster restarts. Fix: `kubectl rollout restart deployment coredns -n kube-system`
+
+## Credentials
+
+`postgres-secret.yaml` uses `POSTGRES_PASSWORD: CHANGE_ME` — a placeholder, not a real value.
+Replace it with your own before running `kubectl apply -f postgres-secret.yaml`.

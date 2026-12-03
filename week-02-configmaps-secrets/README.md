@@ -21,3 +21,8 @@
 - `configmap-file.yaml` — feature flags as mounted JSON file
 - `secret.yaml` — database credentials
 - `deployment.yaml` — K8s deployment with ConfigMap + Secret + volume mount
+
+## Credentials
+
+`secret.yaml` uses `DB_PASSWORD: CHANGE_ME` — a placeholder, not a real value.
+Replace it with your own before running `kubectl apply -f secret.yaml`.
