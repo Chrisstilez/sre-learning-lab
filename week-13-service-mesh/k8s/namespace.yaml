@@ -3,4 +3,4 @@ kind: Namespace
 metadata:
   name: mesh-demo
   annotations:
-    kinkerd.io/inject: enabled
+    linkerd.io/inject: enabled

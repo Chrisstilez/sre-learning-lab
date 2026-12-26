@@ -6,6 +6,6 @@
     - secrets.yml
 
   roles:
-    - cluster-setup
-    - apps
-    - monitoring
+    - { role: cluster-setup, tags: ['cluster-setup'] }
+    - { role: apps, tags: ['apps'] }
+    - { role: monitoring, tags: ['monitoring'] }

@@ -15,3 +15,10 @@ spec:
           app: frontend
     ports:
     - port: 8080
+  # The Ingress controller calls the backend directly for /api
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: ingress-nginx
+    ports:
+    - port: 8080
