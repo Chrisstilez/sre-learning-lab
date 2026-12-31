@@ -23,7 +23,7 @@ Created 5 custom alert rules across 3 groups:
 | Alert | Severity | Condition |
 |-------|----------|-----------|
 | PodCrashLooping | critical | Stuck in CrashLoopBackOff for 15 minutes |
-| PodNotReady | warning | Pod not ready for 5 minutes |
+| PodNotReady | warning | Pod not ready for 5 minutes (finished jobs don't count) |
 | NodeHighMemory | warning | Node memory > 85% for 5 minutes |
 | NodeHighCPU | warning | Node CPU > 85% for 5 minutes |
 | NodeNotReady | critical | Node not ready for 2 minutes |
